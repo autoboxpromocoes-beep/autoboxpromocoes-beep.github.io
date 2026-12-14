@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Autorização | Autobox Promoções</title>
+<link rel="icon" href="../logo.png">
+<style>
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#000;color:#111;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px}
+  .box{background:#fff;border:4px solid #FFCC00;border-radius:22px;padding:32px;max-width:560px;width:100%;text-align:center}
+  img{max-width:240px;margin-bottom:20px}
+  h1{font-size:22px;margin:0 0 10px}
+  p{color:#5b5b5b;margin:0 0 20px}
+  code{display:block;background:#fff8d6;border:2px dashed #000;border-radius:10px;padding:14px;word-break:break-all;font-size:15px;margin-bottom:18px}
+  button{background:#FFCC00;color:#000;font-weight:800;border:3px solid #000;padding:12px 26px;border-radius:999px;cursor:pointer;font-size:15px}
+  button:hover{background:#000;color:#FFCC00}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="../logo.png" alt="Autobox Promoções">
+  <h1 id="title">Autorização concluída</h1>
+  <p id="msg">Copie o código abaixo. Ele vale por poucos minutos e só pode ser usado uma vez.</p>
+  <code id="code">—</code>
+  <button id="copy">Copiar código</button>
+</div>
+<script>
+  // O código só aparece nesta tela; nada é enviado a nenhum servidor.
+  var code = new URLSearchParams(window.location.search).get('code');
+  if (code) {
+    document.getElementById('code').textContent = code;
+  } else {
+    document.getElementById('title').textContent = 'Nenhum código encontrado';
+    document.getElementById('msg').textContent = 'Esta página recebe o código de autorização do Mercado Livre. Autorize o aplicativo novamente para gerar um código.';
+    document.getElementById('code').style.display = 'none';
+    document.getElementById('copy').style.display = 'none';
+  }
+  document.getElementById('copy').onclick = function () {
+    navigator.clipboard.writeText(code).then(function () {
+      document.getElementById('copy').textContent = 'Copiado!';
+    });
+  };
+</script>
+</body>
+</html>
